@@ -339,6 +339,17 @@
   rtag: [repl]
   tags: [native]
 
+- name: Kvist
+  desc: Clojure-inspired, statically typed Lisp that compiles to Odin
+  site: https://kvist-lang.org/
+  repo: https://github.com/kvist-lang/kvist
+  host: Odin
+  fext: kvist
+  ctag: [lisp]
+  atag: [flakstad]
+  rtag: [nrepl]
+  tags: [native]
+
 - name: Lingy
   desc: Clojure-like Lisp dialect implemented in Perl
   repo: https://github.com/lingy-lang/lingy
