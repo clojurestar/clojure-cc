@@ -6,6 +6,7 @@ description:
 edit: src/dialects.yaml
 hide:
 - navigation
+- toc
 ---
 
 <!-- DO NOT EDIT. THIS FILE IS GENERATED FROM 'src/dialects.yaml' -->
@@ -39,6 +40,10 @@ Built-in nREPL support
 **B (Compiles to binary)**<br>
 :material-lightning-bolt:{ .badge .badge-native }
 Compiles your code to a native binary
+
+**License**<br>
+Project license, shown in [SPDX notation](https://spdx.org/licenses/).
+Blank cells indicate an unverified license.
 
 </details>
 

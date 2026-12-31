@@ -1,18 +1,19 @@
 // Click-to-sort for catalog, launcher, and tool tables. State persists so the
 // table comes back in the same order on the next visit.
 (function () {
-  var COOKIE = 'dialects-sort-v2';
+  var COOKIE = 'dialects-sort-v6';
   // 1-based column index -> { type, default direction }.
   // Columns not listed are not sortable (e.g. Description).
   var COLS = {
     2: { type: 'number', def: 'desc' }, // Stars
     3: { type: 'text',   def: 'asc'  }, // Dialect
-    4: { type: 'tags',   def: 'asc'  }, // Clojure relation
-    5: { type: 'tags',   def: 'asc'  }, // Author
-    6: { type: 'repl',   def: 'asc'  }, // REPL support
-    7: { type: 'tags',   def: 'asc'  }, // Compiles to binary
-    8: { type: 'text',   def: 'asc'  }, // Host
-    9: { type: 'text',   def: 'desc' }  // Release (YYYY-MM-DD sorts lexically)
+    5: { type: 'text',   def: 'asc'  }, // Host
+    6: { type: 'tags',   def: 'asc'  }, // Clojure relation
+    7: { type: 'tags',   def: 'asc'  }, // Author
+    8: { type: 'repl',   def: 'asc'  }, // REPL support
+    9: { type: 'tags',   def: 'asc'  }, // Compiles to binary
+    10: { type: 'text',  def: 'asc'  }, // License
+    11: { type: 'text',  def: 'desc' }  // Release (YYYY-MM-DD sorts lexically)
   };
 
   function getCookie(name) {
@@ -25,6 +26,35 @@
     var yr = 365 * 24 * 60 * 60;
     document.cookie = name + '=' + encodeURIComponent(value) +
       '; path=/; max-age=' + yr + '; SameSite=Lax';
+  }
+
+  function clearCookie(name) {
+    document.cookie = name + '=; path=/; max-age=0; SameSite=Lax';
+  }
+
+  function migrateDialectSort() {
+    // Map the changed column positions from each earlier layout.
+    var layouts = [
+      { cookie: 'dialects-sort-v5',
+        columns: { 5: 6, 6: 7, 7: 8, 8: 9, 9: 5 } },
+      { cookie: 'dialects-sort-v4',
+        columns: { 4: 6, 5: 7, 6: 8, 7: 9, 8: 5, 9: 10, 10: 11 } },
+      { cookie: 'dialects-sort-v3',
+        columns: { 4: 6, 5: 7, 6: 10, 7: 8, 8: 9, 9: 5, 10: 11 } },
+      { cookie: 'dialects-sort-v2',
+        columns: { 4: 6, 5: 7, 6: 8, 7: 9, 8: 5, 9: 11 } }
+    ];
+    var saved = null;
+    layouts.forEach(function (layout) {
+      var previous = getCookie(layout.cookie);
+      if (!previous) return;
+      if (!saved) saved = previous.replace(/^\d+(?=:)/, function (col) {
+        return layout.columns[col] || col;
+      });
+      clearCookie(layout.cookie);
+    });
+    if (saved) setCookie(COOKIE, saved);
+    return saved;
   }
 
   function tagValue(cell) {
@@ -102,25 +132,26 @@
   }
 
   function isDialectTable(headers) {
-    if (!headers || headers.length !== 10) return false;
+    if (!headers || headers.length !== 11) return false;
     var names = Array.prototype.map.call(headers, function (h) {
       return (h.textContent || '').trim();
     });
     return names[0] === '' &&
       names[1] === '★' &&
       names[2] === 'Dialect' &&
-      names[3] === 'C' &&
-      names[4] === 'A' &&
-      names[5] === 'R' &&
-      names[6] === 'B' &&
-      names[7] === 'Host' &&
-      names[8] === 'Release' &&
-      names[9] === 'Description';
+      names[3] === 'Description' &&
+      names[4] === 'Host' &&
+      names[5] === 'C' &&
+      names[6] === 'A' &&
+      names[7] === 'R' &&
+      names[8] === 'B' &&
+      names[9] === 'License' &&
+      names[10] === 'Release';
   }
 
   function tableConfig(headers) {
     if (isDialectTable(headers)) {
-      return { cols: COLS, cookie: COOKIE, reset: 10 };
+      return { cols: COLS, cookie: COOKIE, reset: 4 };
     }
     if (!headers) return null;
     var names = Array.prototype.map.call(headers, function (h) {
@@ -168,6 +199,7 @@
       })(headers[i], col);
     }
     var saved = getCookie(config.cookie);
+    if (!saved && config.cookie === COOKIE) saved = migrateDialectSort();
     var restored = false;
     if (saved) {
       var parts = saved.split(':');
@@ -184,7 +216,7 @@
     var reset = config.reset && headers[config.reset - 1];
     if (reset) {
       reset.addEventListener('click', function () {
-        document.cookie = config.cookie + '=; path=/; max-age=0; SameSite=Lax';
+        clearCookie(config.cookie);
         sortTable(table, config, 2, config.cols[2].def);
       });
     }

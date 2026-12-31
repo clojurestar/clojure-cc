@@ -227,10 +227,10 @@ table tr:hover {
   background: var(--cc-code-bg);
 }
 
-/* Dialect tables (10 columns): every column except Description (col 10)
+/* Dialect tables (11 columns): every column except Description (col 4)
    shrinks to its content. */
-.md-typeset table:not([class]):has(th:nth-child(10)) th:not(:nth-child(10)),
-.md-typeset table:not([class]):has(th:nth-child(10)) td:not(:nth-child(10)) {
+.md-typeset table:not([class]):has(th:nth-child(11)) th:not(:nth-child(4)),
+.md-typeset table:not([class]):has(th:nth-child(11)) td:not(:nth-child(4)) {
   width: 1%;
   white-space: nowrap;
 }
@@ -238,51 +238,57 @@ table tr:hover {
 /* Row number column: thin and bold */
 .md-typeset table[data-sortable] th:nth-child(1),
 .md-typeset table[data-sortable] td:nth-child(1),
-.md-typeset table:not([class]):has(th:nth-child(10)) th:nth-child(1),
-.md-typeset table:not([class]):has(th:nth-child(10)) td:nth-child(1) {
+.md-typeset table:not([class]):has(th:nth-child(11)) th:nth-child(1),
+.md-typeset table:not([class]):has(th:nth-child(11)) td:nth-child(1) {
   width: 1%;
   min-width: 1.8em;
   text-align: right;
   font-weight: 700;
 }
 
-/* Badge columns allow a category's badges to stack vertically. */
-.md-typeset table:not([class]):has(th:nth-child(10))
-  :is(th, td):nth-child(n+4):nth-child(-n+7) {
+/* Compact spacing for the C, A, R and B columns. */
+.md-typeset table:not([class]):has(th:nth-child(11))
+  :is(th, td):nth-child(n+6):nth-child(-n+9) {
   padding-left: 1px;
   padding-right: 1px;
 }
 
-.md-typeset table:not([class]):has(th:nth-child(10)) td:nth-child(n+4):nth-child(-n+7) {
+.md-typeset table:not([class]):has(th:nth-child(11))
+  td:nth-child(n+6):nth-child(-n+9) {
   white-space: normal;
 }
 
-[dir=ltr] .md-typeset table:not([class]):has(th:nth-child(10))
-  th[role=columnheader]:nth-child(n+4):nth-child(-n+7):after {
+[dir=ltr] .md-typeset table:not([class]):has(th:nth-child(11))
+  th[role=columnheader]:nth-child(n+6):nth-child(-n+9):after {
   margin-left: 0.15em;
 }
 
-[dir=rtl] .md-typeset table:not([class]):has(th:nth-child(10))
-  th[role=columnheader]:nth-child(n+4):nth-child(-n+7):after {
+[dir=rtl] .md-typeset table:not([class]):has(th:nth-child(11))
+  th[role=columnheader]:nth-child(n+6):nth-child(-n+9):after {
   margin-right: 0.15em;
 }
 
-.md-typeset table:not([class]):has(th:nth-child(10))
-  th[role=columnheader]:nth-child(n+4):nth-child(-n+7):after {
+.md-typeset table:not([class]):has(th:nth-child(11))
+  th[role=columnheader]:nth-child(n+6):nth-child(-n+9):after {
   height: 0.9em;
   width: 0.9em;
 }
 
 /* Host column: fixed width, text wraps */
-.md-typeset table:not([class]):has(th:nth-child(10)) th:nth-child(8),
-.md-typeset table:not([class]):has(th:nth-child(10)) td:nth-child(8) {
+.md-typeset table:not([class]):has(th:nth-child(11)) th:nth-child(5),
+.md-typeset table:not([class]):has(th:nth-child(11)) td:nth-child(5) {
   width: 75px;
   white-space: normal;
 }
 
+/* Allow compound license expressions to wrap. */
+.md-typeset table:not([class]):has(th:nth-child(11)) td:nth-child(10) {
+  white-space: normal;
+}
+
 /* Release column: date and version always stay on one line */
-.md-typeset table:not([class]):has(th:nth-child(10)) th:nth-child(9),
-.md-typeset table:not([class]):has(th:nth-child(10)) td:nth-child(9) {
+.md-typeset table:not([class]):has(th:nth-child(11)) th:nth-child(11),
+.md-typeset table:not([class]):has(th:nth-child(11)) td:nth-child(11) {
   white-space: nowrap;
   text-align: left;
   word-spacing: 0.4em;
@@ -295,8 +301,8 @@ table tr:hover {
 }
 
 /* Other tables: first 3 columns shrink to content; last takes rest */
-.md-typeset table:not([class]):not(:has(th:nth-child(10))) th:nth-child(-n+3),
-.md-typeset table:not([class]):not(:has(th:nth-child(10))) td:nth-child(-n+3) {
+.md-typeset table:not([class]):not(:has(th:nth-child(11))) th:nth-child(-n+3),
+.md-typeset table:not([class]):not(:has(th:nth-child(11))) td:nth-child(-n+3) {
   width: 1%;
   white-space: nowrap;
 }

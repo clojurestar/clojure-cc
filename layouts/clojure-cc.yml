@@ -119,10 +119,6 @@ definitions:
       {{ layout.font_variant }}
     {%- endif -%}
 
-  # Site name
-  - &site_name >-
-    {{ config.site_name }}
-
   # Page title
   - &page_title >-
     {%- if layout.title -%}
@@ -193,51 +189,40 @@ layers:
       image: *background_image
       color: *background_color
 
-  # Logo
-  - size: { width: 400, height: 400 }
-    offset: { x: 736, y: 64 }
+  # Keep the logo and text inside the centered 630px square for thumbnails.
+  - size: { width: 290, height: 290 }
+    offset: { x: 455, y: 36 }
     background:
       image: *logo
     icon:
       value: *logo_icon
       color: *color
 
-  # Site name
-  - size: { width: 658, height: 42 }
-    offset: { x: 64, y: 64 }
-    typography:
-      content: *site_name
-      color: *color
-      font:
-        family: *font_family
-        variant: *font_variant
-        style: Bold
-
   # Page title
-  - size: { width: 658, height: 304 }
-    offset: { x: 62, y: 160 }
+  - size: { width: 550, height: 120 }
+    offset: { x: 325, y: 340 }
     typography:
       content: *page_title
-      align: start
+      align: center
       color: *color
       line:
-        amount: 3
-        height: 1.25
+        amount: 2
+        height: 1.15
       font:
         family: *font_family
         variant: *font_variant
         style: Bold
 
   # Page description
-  - size: { width: 832, height: 88 }
-    offset: { x: 64, y: 504 }
+  - size: { width: 550, height: 105 }
+    offset: { x: 325, y: 478 }
     typography:
       content: *page_description
-      align: start
+      align: center top
       color: *color
       line:
-        amount: 2
-        height: 1.5
+        amount: 3
+        height: 1.3
       font:
         family: *font_family
         variant: *font_variant

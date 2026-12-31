@@ -20,8 +20,8 @@ defn main():
 
 defn render-table(rows repo-data):
   heading =: table-heading()
-  divider =: '|--:|------:|---------|:--:|:--:|'
-  divider +=: ':--:|:---:|------|---------|-------------|'
+  divider =: '|--:|------:|---------|-------------|------|'
+  divider +=: ':--:|:--:|:--:|:---:|:-------|---------|'
   body =: map-indexed(
     fn([i r] render-row(r repo-data (inc i))) rows):text:trimr
   =>: "$heading\n$divider\n$body"
@@ -31,13 +31,14 @@ defn table-heading():
     - ''
     - ★
     - Dialect
+    - Description
+    - Host
     - ! table-abbr('C' 'Clojure relation')
     - ! table-abbr('A' 'Author')
     - ! table-abbr('R' 'REPL support')
     - ! table-abbr('B' 'Compiles to binary')
-    - Host
+    - License
     - Release
-    - Description
   =>: "| $(cells.join(' | ')) |"
 
 defn table-abbr(label title):
@@ -50,11 +51,12 @@ defn render-row(row repo-data num):
   star-url =: row.ghub ||| row.repo
   star-cell =: render-star(info.star star-url)
   rel-cell =: render-release(info.release info.commit)
+  license =: row.licn ||| ''
   num-cell =: "**[$num](#$slug){ #$slug }**"
-  =>: "| $num-cell | $star-cell | [$(row.name)]($url) | \
-        $(render-badges(row.ctag))| $(render-badges(row.atag))| \
+  =>: "| $num-cell | $star-cell | [$(row.name)]($url) | $(row.desc) | \
+        $(row.host) | $(render-badges(row.ctag))| $(render-badges(row.atag))| \
         $(render-badges(row.rtag))| $(render-badges(row.tags))| \
-        $(row.host) | $rel-cell | $(row.desc) |"
+        $license | $rel-cell |"
 
 defn render-star(star url):
   if star:

@@ -4,6 +4,7 @@
   desc: The original; dynamic, functional Lisp on the Java Virtual Machine
   site: https://clojure.org/
   repo: https://github.com/clojure/clojure
+  licn: EPL-1.0
   host: JVM
   fext: clj
   ctag: [clojure]
@@ -14,6 +15,7 @@
   desc: Clojure compiled to JavaScript via Google Closure
   site: https://www.clojurescript.org/
   repo: https://github.com/clojure/clojurescript
+  licn: EPL-1.0
   host: JavaScript
   fext: cljs
   ctag: [clojure]
@@ -23,6 +25,7 @@
   desc: Statically-typed Lisp without a GC, compiles to C
   site: https://carp-lang.org/
   repo: https://github.com/carp-lang/Carp
+  licn: Apache-2.0
   host: C
   fext: carp
   ctag: [lisp]
@@ -34,6 +37,7 @@
   desc: A Lisp dialect embedded in Python (Clojure-adjacent)
   site: https://hylang.org/
   repo: https://github.com/hylang/hy
+  licn: MIT
   host: Python
   fext: hy
   ctag: [lisp]
@@ -44,6 +48,7 @@
   desc: Fast-starting Clojure interpreter for shell scripting
   site: https://book.babashka.org/
   repo: https://github.com/babashka/babashka
+  licn: EPL-1.0
   host: GraalVM native
   fext: bb
   ctag: [clojure]
@@ -54,6 +59,7 @@
   desc: Dynamic language and bytecode VM (Clojure-adjacent)
   site: https://janet-lang.org/
   repo: https://github.com/janet-lang/janet
+  licn: MIT
   host: C
   fext: janet
   ctag: [lisp]
@@ -64,6 +70,7 @@
   desc: Native Clojure dialect with seamless C++ interop
   site: https://jank-lang.org/
   repo: https://github.com/jank-lang/jank
+  licn: MPL-2.0
   host: C++ / LLVM
   fext: jank
   ctag: [clojure]
@@ -75,6 +82,7 @@
   desc: Clojure-like Lisp dialect with seamless interop
   site: https://fennel-lang.org/
   repo: https://git.sr.ht/~technomancy/fennel
+  licn: MIT
   ghub: https://github.com/bakpakin/fennel
   host: Lua
   fext: fnl
@@ -85,6 +93,7 @@
   desc: Small Clojure interpreter, linter and formatter
   site: https://joker-lang.org/
   repo: https://github.com/candid82/joker
+  licn: EPL-1.0
   host: Go
   fext: joke
   ctag: [lisp]
@@ -95,6 +104,7 @@
   desc: Statically-typed functional Lisp with multiple host targets
   site: https://luxlang.gitbooks.io/the-lux-programming-language/content/
   repo: https://github.com/LuxLang/lux
+  licn: Apache-2.0
   host: JVM (multi-target)
   fext: lux
   ctag: [lisp]
@@ -104,6 +114,7 @@
   desc: Clojure for the BEAM
   site: https://www.clojerl.io/
   repo: https://github.com/clojerl/clojerl
+  licn: EPL-1.0
   host: Erlang VM
   fext: clje
   ctag: [clojure]
@@ -113,6 +124,7 @@
   desc: Port of Clojure to the Common Language Runtime
   site: https://clojure.org/about/clojureclr
   repo: https://github.com/clojure/clojure-clr
+  licn: EPL-1.0
   host: .NET
   fext: cljr
   ctag: [clojure]
@@ -121,6 +133,7 @@
 - name: ClojureDart
   desc: Clojure for Flutter and Dart with native and Wasm targets
   repo: https://github.com/Tensegritics/ClojureDart
+  licn: EPL-1.0
   host: Dart / Flutter
   fext: cljd
   ctag: [clojure]
@@ -131,6 +144,7 @@
   desc: Free-software Lisp for real-time embedded control
   site: https://ferret-lang.org/
   repo: https://github.com/nakkaya/ferret
+  licn: BSD-2-Clause
   host: C++11
   fext: fer
   ctag: [lisp]
@@ -141,6 +155,7 @@
   desc: Stand-alone ClojureScript REPL on JavaScriptCore
   site: https://planck-repl.org/
   repo: https://github.com/planck-repl/planck
+  licn: EPL-1.0
   host: JavaScriptCore
   ctag: [clojure]
   atag: [mfikes]
@@ -149,6 +164,7 @@
 - name: ClojureRS
   desc: Clojure implementation atop Rust
   repo: https://github.com/clojure-rs/ClojureRS
+  licn: Apache-2.0
   host: Rust
   ctag: [clojure]
   atag: [Tko1]
@@ -156,6 +172,7 @@
 - name: nbb
   desc: Scripting in Clojure on Node.js via SCI
   repo: https://github.com/babashka/nbb
+  licn: EPL-1.0
   host: Node.js
   ctag: [clojure]
   atag: [borkdude]
@@ -165,6 +182,7 @@
   desc: Light-weight ClojureScript dialect transpiling to mutable JS
   site: https://squint-cljs.github.io/squint/
   repo: https://github.com/squint-cljs/squint
+  licn: EPL-1.0
   host: JavaScript
   ctag: [lisp]
   atag: [borkdude]
@@ -173,6 +191,7 @@
 - name: Glojure
   desc: Clojure interpreter hosted on Go with seamless Go interop
   repo: https://github.com/glojurelang/glojure
+  licn: EPL-1.0
   host: Go
   fext: glj
   ctag: [clojure]
@@ -183,6 +202,7 @@
   desc: Experimental ClojureScript to ES6 module compiler
   site: https://squint-cljs.github.io/cherry/
   repo: https://github.com/squint-cljs/cherry
+  licn: EPL-1.0
   host: JavaScript (ES6)
   ctag: [lisp]
   atag: [borkdude]
@@ -191,6 +211,7 @@
   desc: YAML syntax that translates to Clojure code and semantics
   site: https://yamlscript.org/
   repo: https://github.com/yaml/yamlscript
+  licn: MIT
   host: GraalVM native
   fext: ys
   ctag: [clojure]
@@ -200,6 +221,7 @@
 - name: Joyride
   desc: Make VS Code hackable like Emacs, with Clojure
   repo: https://github.com/BetterThanTomorrow/joyride
+  licn: MIT
   host: VS Code
   ctag: [clojure]
   atag: [PEZ]
@@ -209,6 +231,7 @@
   desc: '"Almost Clojure" written in Go'
   site: https://nooga.github.io/let-go/
   repo: https://github.com/nooga/let-go
+  licn: MIT
   host: Go
   fext: lg
   ctag: [clojure]
@@ -219,6 +242,7 @@
   desc: Functional Clojure-compatible Lisp compiling to PHP
   site: https://phel-lang.org/
   repo: https://github.com/phel-lang/phel-lang
+  licn: MIT
   host: PHP
   fext: phel
   ctag: [clojure]
@@ -229,6 +253,7 @@
   desc: Clojure-compatible Lisp dialect with seamless Python interop
   site: https://docs.basilisp.org/en/latest/
   repo: https://github.com/basilisp-lang/basilisp
+  licn: EPL-1.0
   host: Python 3
   fext: lpy
   ctag: [clojure]
@@ -239,6 +264,7 @@
   desc: Run Clojure directly from `<script>` tags via SCI
   site: https://babashka.org/scittle/
   repo: https://github.com/babashka/scittle
+  licn: EPL-1.0
   host: JavaScript (browser)
   ctag: [clojure]
   atag: [borkdude]
@@ -247,6 +273,7 @@
 - name: Cloture
   desc: Clojure dialect implemented in Common Lisp
   repo: https://github.com/ruricolist/cloture
+  licn: EPL-1.0
   host: Common Lisp
   ctag: [clojure]
   atag: [ruricolist]
@@ -254,6 +281,7 @@
 - name: obb
   desc: SCI ClojureScript scripting of Mac OSX
   repo: https://github.com/babashka/obb
+  licn: EPL-1.0
   host: Applescript Open Scripting
   ctag: [clojure]
   atag: [borkdude]
@@ -261,6 +289,7 @@
 - name: Lokke
   desc: Clojure dialect hosted on GNU Guile
   repo: https://github.com/lokke-org/lokke
+  licn: LGPL-2.1-or-later OR EPL-1.0+
   host: GNU Guile
   ctag: [clojure]
   atag: [rlbdv]
@@ -268,6 +297,7 @@
 - name: ClojureWasm
   desc: Independent Clojure runtime optimized for Wasm
   repo: https://github.com/clojurewasm/ClojureWasm
+  licn: EPL-2.0
   host: WebAssembly (Zig)
   ctag: [clojure]
   atag: [chaploud]
@@ -276,6 +306,7 @@
 - name: Cream
   desc: Fast-starting Clojure runtime built on Crema
   repo: https://github.com/borkdude/cream
+  licn: EPL-1.0
   host: GraalVM
   ctag: [clojure]
   atag: [borkdude]
@@ -284,6 +315,7 @@
   desc: A Clojure implementation on Chez Scheme
   site: https://jolt-lang.net/
   repo: https://github.com/jolt-lang/jolt
+  licn: EPL-2.0
   host: Chez Scheme
   fext: jolt
   ctag: [clojure]
@@ -294,6 +326,7 @@
 - name: JO Clojure
   desc: Single-header C++ Clojure interpreter
   repo: https://github.com/Zelex/jo_clojure
+  licn: MIT
   host: C++
   ctag: [clojure]
   atag: [Zelex]
@@ -301,6 +334,7 @@
 - name: clojure-clr-next
   desc: Next-generation ClojureCLR under development
   repo: https://github.com/dmiller/clojure-clr-next
+  licn: EPL-1.0
   host: .NET (F#)
   ctag: [clojure]
   atag: [dmiller]
@@ -309,6 +343,7 @@
   desc: ClojureScript-inspired scripting language with a structural code format
   site: http://calcit-lang.org/
   repo: https://github.com/calcit-lang/calcit
+  licn: MIT
   host: JavaScript (Rust runtime)
   ctag: [lisp]
   atag: [tiye]
@@ -316,6 +351,7 @@
 - name: Cljbang
   desc: Clojure-like language that compiles to and runs as Emacs Lisp
   repo: https://github.com/borkdude/cljbang.el
+  licn: MIT
   host: Emacs Lisp
   ctag: [lisp]
   atag: [borkdude]
@@ -324,6 +360,7 @@
   desc: A Rust-hosted dialect of the Clojure programming language
   site: https://clj.rs/
   repo: https://github.com/csm/clojurust
+  licn: EPL-1.0
   host: Rust
   fext: cljrs
   ctag: [clojure]
@@ -332,6 +369,7 @@
   desc: Functional Lisp for differentiable machine learning on CPUs and GPUs
   site: https://sheaf-lang.org/
   repo: https://github.com/sheaf-lang/sheaf
+  licn: MIT
   host: Rust / IREE
   fext: shf
   ctag: [lisp]
@@ -342,6 +380,7 @@
 - name: Lingy
   desc: Clojure-like Lisp dialect implemented in Perl
   repo: https://github.com/lingy-lang/lingy
+  licn: MIT
   host: Perl
   ctag: [lisp]
   atag: [ingydotnet]
@@ -350,6 +389,7 @@
   desc: Optimized fork of Joker for coding-agent infrastructure
   site: https://rcarmo.github.io/projects/go-joker/
   repo: https://github.com/rcarmo/go-joker
+  licn: EPL-1.0
   host: Go
   ctag: [lisp]
   atag: [rcarmo]
@@ -358,6 +398,7 @@
   desc: Clojure with MLIR/LLVM compilation and GPU support
   site: https://tytrdev.github.io/cljrs/
   repo: https://github.com/tytrdev/cljrs
+  licn: MIT
   host: Rust + MLIR/LLVM
   ctag: [clojure]
   atag: [tytrdev]
@@ -367,6 +408,7 @@
   desc: Clojure hosted on Go with universal Go interop and native compilation
   site: https://muthuishere.github.io/cljgo/
   repo: https://github.com/muthuishere/cljgo
+  licn: MIT
   host: Go
   fext: cljgo
   ctag: [clojure]
@@ -385,6 +427,7 @@
 - name: Swish
   desc: Clojure-inspired Lisp for embedding in Swift apps or compiling to Swift
   repo: https://github.com/infiniteNIL/swish
+  licn: Apache-2.0
   host: Swift
   fext: swish
   ctag: [clojure]
