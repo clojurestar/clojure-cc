@@ -331,6 +331,14 @@
   ctag: [clojure]
   atag: [Zelex]
 
+- name: uclj
+  desc: Small, fast-starting native Clojure interpreter with a REPL
+  repo: https://github.com/erdos/uclj
+  licn: EPL-2.0
+  host: GraalVM native
+  ctag: [clojure]
+  atag: [erdos]
+
 - name: clojure-clr-next
   desc: Next-generation ClojureCLR under development
   repo: https://github.com/dmiller/clojure-clr-next
@@ -365,6 +373,14 @@
   fext: cljrs
   ctag: [clojure]
 
+- name: nanoclj
+  desc: Tiny Clojure interpreter for embedding and graphical REPLs
+  repo: https://github.com/rekola/nanoclj
+  licn: BSD-3-Clause
+  host: C
+  ctag: [clojure]
+  atag: [rekola]
+
 - name: Sheaf
   desc: Functional Lisp for differentiable machine learning on CPUs and GPUs
   site: https://sheaf-lang.org/
@@ -377,6 +393,15 @@
   rtag: [repl]
   tags: [native]
 
+- name: Clojurific
+  desc: ClojureScript compiler fork that emits ES modules without Google Closure
+  repo: https://github.com/WhimsicalCode/clojurific
+  licn: EPL-1.0
+  host: JavaScript
+  ctag: [clojure]
+  atag: [k7d]
+  rtag: [nrepl]
+
 - name: Lingy
   desc: Clojure-like Lisp dialect implemented in Perl
   repo: https://github.com/lingy-lang/lingy
@@ -384,6 +409,17 @@
   host: Perl
   ctag: [lisp]
   atag: [ingydotnet]
+
+- name: ClojureElisp
+  desc: Clojure dialect that compiles to Emacs Lisp
+  site: https://cljdoc.org/d/io.github.buddhilw/clojure-elisp
+  repo: https://github.com/BuddhiLW/clojure-elisp
+  licn: MIT
+  host: Emacs Lisp
+  fext: cljel
+  ctag: [clojure]
+  atag: [BuddhiLW]
+  rtag: [nrepl]
 
 - name: go-joker
   desc: Optimized fork of Joker for coding-agent infrastructure
@@ -424,6 +460,14 @@
   atag: [borkdude]
   rtag: [repl, nrepl]
 
+- name: Clojol
+  desc: Fast-starting, independent JVM implementation of Clojure 1.12
+  repo: https://github.com/kimtg/Clojol
+  licn: Unlicense
+  host: JVM
+  ctag: [clojure]
+  atag: [kimtg]
+
 - name: Swish
   desc: Clojure-inspired Lisp for embedding in Swift apps or compiling to Swift
   repo: https://github.com/infiniteNIL/swish
@@ -435,10 +479,37 @@
   rtag: [repl]
   tags: [native]
 
-- name: ClojureFnl
-  desc: Early Clojure-to-Fennel transpiler
-  repo: https://gitlab.com/andreyorst/clojurefnl
-  fetch: false
-  host: Fennel / Lua
+- name: MAGIC
+  desc: Ahead-of-time Clojure compiler for .NET and Unity
+  repo: https://github.com/flybot-sg/magic
+  licn: Apache-2.0 AND EPL-1.0
+  host: .NET / Unity
   ctag: [clojure]
-  atag: [andreyorst]
+  atag: [nasser]
+
+- name: Cljam
+  desc: TypeScript Clojure interpreter with a CLI and browser REPL
+  site: https://regibyte.github.io/cljam/
+  repo: https://github.com/RegiByte/cljam
+  licn: MIT
+  host: Node.js / Bun / browser
+  ctag: [clojure]
+  atag: [RegiByte]
+  rtag: [nrepl]
+
+- name: p'lisp
+  desc: Small Clojure dialect for a pocket calculator, browsers and game engines
+  site: https://playplisp.com/
+  repo: https://github.com/playplisp/plisp
+  licn: MIT OR Apache-2.0
+  host: RP2350 / browser / game engines
+  ctag: [clojure]
+  atag: [playplisp]
+
+# - name: ClojureFnl
+#   desc: Early Clojure-to-Fennel transpiler
+#   repo: https://gitlab.com/andreyorst/clojurefnl
+#   fetch: false
+#   host: Fennel / Lua
+#   ctag: [clojure]
+#   atag: [andreyorst]
